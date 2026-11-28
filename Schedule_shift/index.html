@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="description" content="Order fresh favorites for pickup or delivery." />
+    <title>Goodside — Fresh food, good mood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="./src/config.js" defer></script>
+    <script src="./src/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Goodside home">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>goodside<span class="brand-period">.</span></span>
+      </a>
+      <div class="delivery-pill">
+        <span class="delivery-icon" aria-hidden="true">↗</span>
+        <span><small>Delivering to</small><strong>Brooklyn, NY</strong></span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </div>
+      <button class="orders-link" id="orders-button" type="button">Your orders</button>
+      <button class="mobile-cart-button" id="mobile-cart-button" type="button" aria-label="View your bag">
+        Bag <span id="mobile-cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> GOOD FOOD, RIGHT AROUND THE CORNER</div>
+          <h1>A little something<br />good for <em>today.</em></h1>
+          <p>Made fresh, packed with care, and on its way to you.</p>
+          <div class="hero-meta">
+            <span><span class="meta-icon">◷</span> 20–30 min</span>
+            <span class="meta-divider"></span>
+            <span><span class="rating-star">★</span> 4.9 <span class="muted">(1.2k+)</span></span>
+            <span class="meta-divider"></span>
+            <span>Free delivery over $25</span>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A colorful fresh grain bowl">
+          <div class="hero-art-note"><span>✳</span> Fresh is our favorite flavor.</div>
+        </div>
+      </section>
+
+      <section class="content-layout" aria-label="Restaurant menu and your order">
+        <div class="menu-column">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">THE GOOD STUFF</span>
+              <h2>What sounds good?</h2>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="menu-search" type="search" placeholder="Find your favorite" aria-label="Search menu" />
+              <kbd>/</kbd>
+            </label>
+          </div>
+          <nav class="category-list" id="category-list" aria-label="Menu categories"></nav>
+          <div class="database-status" id="database-status" role="status" aria-live="polite"></div>
+          <div class="menu-intro" id="menu-intro"></div>
+          <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-panel" aria-label="Your bag">
+          <div class="cart-heading">
+            <div><span class="section-kicker">YOUR ORDER</span><h2>Your bag <span id="cart-count" class="count-badge">0</span></h2></div>
+            <div class="cart-heading-actions">
+              <button class="mobile-cart-close" id="close-mobile-cart" type="button" aria-label="Close your bag">×</button>
+              <span class="bag-emoji" aria-hidden="true">♧</span>
+            </div>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-empty" id="cart-empty">
+            <span class="empty-illustration" aria-hidden="true">🥡</span>
+            <strong>Your bag is taking a breather</strong>
+            <span>Add something delicious to get started.</span>
+          </div>
+          <div class="cart-summary" id="cart-summary" hidden>
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="summary-row"><span>Delivery</span><strong id="delivery-fee">$0.00</strong></div>
+            <div class="free-delivery-hint" id="free-delivery-hint"></div>
+            <div class="summary-row total-row"><span>Total</span><strong id="total">$0.00</strong></div>
+            <button class="checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+            <p class="secure-note"><span aria-hidden="true">♡</span> Good food, good vibes. That's our promise.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer><span class="footer-brand">goodside<span class="brand-period">.</span></span><span>Made for the good part of your day.</span><span>© 2026 Goodside Kitchen</span></footer>
+
+    <dialog class="app-dialog" id="checkout-dialog">
+      <form class="dialog-card checkout-form" id="checkout-form">
+        <button class="dialog-close" type="button" data-close="checkout-dialog" aria-label="Close">×</button>
+        <span class="section-kicker">ALMOST THERE</span>
+        <h2>Where should we<br />bring the good stuff?</h2>
+        <p class="dialog-subtitle">A few details and we'll get your order ready.</p>
+        <label class="field-label">Your name<input name="name" autocomplete="name" placeholder="Jamie Parker" required maxlength="80" /></label>
+        <label class="field-label">Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000" required minlength="7" maxlength="24" /></label>
+        <label class="field-label">Delivery address<input name="address" autocomplete="street-address" placeholder="123 Good Street, Apt 4" required maxlength="160" /></label>
+        <fieldset class="payment-options">
+          <legend class="field-label">How would you like to pay?</legend>
+          <label><input type="radio" name="payment" value="cash_on_delivery" checked /><span class="payment-choice"><span>Cash on delivery</span><small>Pay in person when your order arrives</small></span><span class="radio-dot"></span></label>
+          <label><input type="radio" name="payment" value="card_on_delivery" /><span class="payment-choice"><span>Card on delivery</span><small>Payment handled in person at your door</small></span><span class="radio-dot"></span></label>
+        </fieldset>
+        <div class="checkout-total"><span>Total due</span><strong id="checkout-total">$0.00</strong></div>
+        <button class="checkout-button place-order-button" type="submit"><span id="place-order-label">Place demo order</span><span aria-hidden="true">→</span></button>
+        <p class="demo-disclaimer" id="checkout-disclaimer">Demo only — no payment will be collected.</p>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="confirmation-dialog">
+      <div class="dialog-card confirmation-card">
+        <button class="dialog-close" type="button" data-close="confirmation-dialog" aria-label="Close">×</button>
+        <div class="confirmation-icon" aria-hidden="true">✓</div>
+        <span class="section-kicker">WE'RE ON IT</span>
+        <h2>That's a good choice.</h2>
+        <p id="confirmation-message">Your order is in the kitchen.</p>
+        <div class="order-number" id="confirmation-number"></div>
+        <div class="progress-track"><span></span></div>
+        <div class="progress-labels"><span>Confirmed</span><span>Being prepared</span><span>On its way</span></div>
+        <button class="checkout-button" type="button" data-close="confirmation-dialog">Back to the menu</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="orders-dialog">
+      <div class="dialog-card orders-card">
+        <button class="dialog-close" type="button" data-close="orders-dialog" aria-label="Close">×</button>
+        <span class="section-kicker">THE GOOD TIMES</span>
+        <h2>Your orders</h2>
+        <div id="order-history"></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
